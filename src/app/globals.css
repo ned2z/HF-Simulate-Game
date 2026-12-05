@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+:root,
+[data-bbg-theme="BBG_AMBER"] {
+  --bbg-bg: #05070b;
+  --bbg-panel: rgba(11, 16, 25, 0.92);
+  --bbg-panel-solid: #0b1019;
+  --bbg-panel-alt: rgba(18, 26, 40, 0.94);
+  --bbg-border: #28364d;
+  --bbg-accent: #ff9900;
+  --bbg-accent-soft: rgba(255, 153, 0, 0.16);
+  --bbg-secondary: #00d4ff;
+  --bbg-text: #f3f6fc;
+  --bbg-muted: #9eb0c9;
+  --bbg-up: #00e676;
+  --bbg-down: #ff4766;
+}
+
+[data-bbg-theme="QUANT_CYAN"] {
+  --bbg-bg: #040911;
+  --bbg-panel: rgba(9, 19, 34, 0.92);
+  --bbg-panel-solid: #091322;
+  --bbg-panel-alt: rgba(15, 30, 50, 0.94);
+  --bbg-border: #234168;
+  --bbg-accent: #00d4ff;
+  --bbg-accent-soft: rgba(0, 212, 255, 0.16);
+  --bbg-secondary: #fbbf24;
+  --bbg-text: #f2f8ff;
+  --bbg-muted: #9ab5d4;
+  --bbg-up: #10b981;
+  --bbg-down: #fb7185;
+}
+
+[data-bbg-theme="MATRIX_GREEN"] {
+  --bbg-bg: #030805;
+  --bbg-panel: rgba(8, 19, 13, 0.92);
+  --bbg-panel-solid: #08130d;
+  --bbg-panel-alt: rgba(14, 31, 21, 0.94);
+  --bbg-border: #224a33;
+  --bbg-accent: #00e676;
+  --bbg-accent-soft: rgba(0, 230, 118, 0.16);
+  --bbg-secondary: #ffab00;
+  --bbg-text: #ecfdf3;
+  --bbg-muted: #93bda3;
+  --bbg-up: #00ff88;
+  --bbg-down: #ff5252;
+}
+
+[data-bbg-theme="DAYLIGHT_CLEAN"] {
+  --bbg-bg: #e2e8f0;
+  --bbg-panel: rgba(255, 255, 255, 0.94);
+  --bbg-panel-solid: #ffffff;
+  --bbg-panel-alt: rgba(241, 245, 249, 0.96);
+  --bbg-border: #cbd5e1;
+  --bbg-accent: #d97706;
+  --bbg-accent-soft: rgba(217, 119, 6, 0.14);
+  --bbg-secondary: #0284c7;
+  --bbg-text: #0f172a;
+  --bbg-muted: #475569;
+  --bbg-up: #059669;
+  --bbg-down: #e11d48;
+}
+
+html {
+  font-size: 16.5px;
+}
+
+body {
+  background-color: var(--bbg-bg);
+  color: var(--bbg-text);
+  font-family: var(--font-ibm-thai), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.font-mono-num {
+  font-family: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Seamless Realistic Scrolling Live Price Ticker */
+@keyframes tickerMarquee {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-ticker-marquee {
+  display: flex;
+  width: max-content;
+  animation: tickerMarquee 38s linear infinite;
+}
+
+.animate-ticker-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Slow Unmistakable Breathing Glow for Next Phase Button */
+@keyframes nextPhaseSlowPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 153, 0, 0.65),
+      0 0 18px rgba(255, 153, 0, 0.35);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 10px rgba(255, 153, 0, 0),
+      0 0 32px rgba(255, 153, 0, 0.85);
+    filter: brightness(1.14);
+  }
+}
+
+.animate-next-pulse {
+  animation: nextPhaseSlowPulse 2.6s ease-in-out infinite;
+}
+
+/* Crisp Game Window Pop-in */
+@keyframes gameWindowOpen {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-game-window {
+  animation: gameWindowOpen 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Live Micro-Tick Flash */
+@keyframes tickFlashUp {
+  0% {
+    background-color: rgba(0, 230, 118, 0.36);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+@keyframes tickFlashDown {
+  0% {
+    background-color: rgba(255, 71, 102, 0.36);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.flash-tick-up {
+  animation: tickFlashUp 0.75s ease-out;
+}
+
+.flash-tick-down {
+  animation: tickFlashDown 0.75s ease-out;
+}
+
+/* Blinking NEW badge for newest Mentor Whispers */
+@keyframes newBadgeBlink {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(244, 63, 94, 0.85);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.95);
+    box-shadow: 0 0 2px rgba(244, 63, 94, 0.2);
+  }
+}
+
+.animate-new-blink {
+  animation: newBadgeBlink 1.15s ease-in-out infinite;
+}
+
+/* Subtle terminal scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(5, 7, 11, 0.5);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--bbg-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bbg-accent);
+}

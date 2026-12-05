@@ -1,0 +1,19 @@
+# deps & build
+node_modules/
+.next/
+out/
+build/
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# logs & os
+*.log
+.DS_Store
+
+# misc
+*.pem
+.vercel
+next-env.d.ts
