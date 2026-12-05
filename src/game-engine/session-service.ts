@@ -384,7 +384,9 @@ export async function getOrInitLatestSession(
     });
   }
 
-  // 2. Guest player: only allow reading unowned (userId IS NULL) sessions
+  // 2. Guest player: read back ONLY the unowned (userId IS NULL) session that
+  //    this visitor's own guest cookie points to. Never fall back to "the most
+  //    recent guest session" — that would leak another guest's save across users.
   if (sessionId) {
     const found = await db
       .select()
@@ -396,17 +398,8 @@ export async function getOrInitLatestSession(
     }
   }
 
-  const latestGuest = await db
-    .select()
-    .from(gameSessions)
-    .where(isNull(gameSessions.userId))
-    .orderBy(desc(gameSessions.updatedAt))
-    .limit(1);
-
-  if (latestGuest.length > 0) {
-    return hydrateSessionRow(latestGuest[0]);
-  }
-
+  // No cookie (new visitor) or the cookie no longer maps to a session:
+  // always start a fresh session owned by this visitor so saves never cross users.
   return createNewGameSession();
 }
 
